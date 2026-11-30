@@ -721,6 +721,15 @@
       document.getElementById("gas-url-input").value = localStorage.getItem("gas_url") || DEFAULT_GAS_URL;
       document.getElementById("settings-modal").classList.remove("hidden");
     }
+    function closeSettings() {
+      document.getElementById("settings-modal").classList.add("hidden");
+    }
+    function saveSettings() {
+      const url = document.getElementById("gas-url-input").value.trim();
+      localStorage.setItem("gas_url", url);
+      alert("設定已儲存！");
+      closeSettings();
+    }
   </script>
 </body>
 </html>
