@@ -278,7 +278,7 @@
 
   <script>
     // ★ 請將你的 Google Apps Script 網頁應用程式網址貼在下方引號內
-    const DEFAULT_GAS_URL = "https://script.googleusercontent.com/a/macros/apps.ntpc.edu.tw/echo?user_content_key=AUkAhnQvyQbJ5YZkoJJGWCIcH0Thl-lDBBcYDSK9GwmtqGzTshK9DB8ul8IVShhZcsoITCEQBaALCG99CWj24_m2TxvAC_DF4rikoTvsy-VCSmoWvavG1-qfJ_CdLRusQHpMzYp9r7PeXPYHqUv5DiLDOFHTy_r3WMH1kIPe6JCEy2ktnl0xtK65FK8M3u6Y_Fos5W9OhrY1G3Temp1ssSBZrZvcZ6p6mQa30baO8KOudiOs7eArOKfF8O3W1tMB4zwlpye8TgFeAN3QtQq08WIBI9dGjN8xankMEhB_mgK58jJg1icO4JA&lib=Me596U5vWC-s-MCgNU9LlEg5H8WVq1Cjv";
+    const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbyVT3i9UPhlY6KfSLzrVIRfSpdqHeQwzVSX3Ysf3JvLhX4ZUce4WQFc3WFtmtbbt9ojyQ/exec";
 
     // 14 道題目（10 題惡意程式 + 4 題資訊安全威脅來源）
     const QUESTIONS = [
@@ -679,11 +679,11 @@
 
     // --- 成績傳送至 Google 試算表 ---
     function uploadToSheets(honorTitle, fwPct) {
-      const gasUrl = localStorage.getItem("gas_url") || DEFAULT_GAS_URL;
+      const gasUrl = DEFAULT_GAS_URL; // 直接使用寫死的 /exec 網址，避免被舊快取覆蓋
       const statusEl = document.getElementById("upload-status");
 
       if (!gasUrl) {
-        statusEl.textContent = "⚠️ 尚未設定雲端試算表網址（請點選右上角「⚙️ 教師設定」填入 GAS 網址）。";
+        statusEl.textContent = "⚠️ 尚未設定雲端試算表網址。";
         statusEl.style.color = "var(--amber)";
         return;
       }
@@ -691,7 +691,7 @@
       fetch(gasUrl, {
         method: "POST",
         mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           className: studentClass,
           seatNumber: studentSeat,
